@@ -1,0 +1,8 @@
+# Segreti: chiavi API e variabili d'ambiente non vanno mai su GitHub
+.env
+.env.*
+!.env.example
+*.pem
+.vercel
+node_modules
+.DS_Store
