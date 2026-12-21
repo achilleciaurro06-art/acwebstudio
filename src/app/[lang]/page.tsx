@@ -13,7 +13,7 @@ import { hasLocale, t, type Locale } from "@/lib/i18n";
 function Preview({ media, lang, note }: { media: Media; lang: Locale; note: string }) {
   if (media.kind === "video") return <LoopVideo src={media.src} poster={media.poster} alt={t(media.alt, lang)} />;
   if (media.kind === "image")
-    return <Image src={media.src} alt={t(media.alt, lang)} fill sizes="(max-width: 900px) 100vw, 66vw" />;
+    return <Image src={media.src} alt={t(media.alt, lang)} fill sizes="(max-width: 900px) 100vw, 84vw" />;
   return (
     <div className="ph" role="img" aria-label={t(media.alt, lang)}>
       <span className="ph-word">{media.label}</span>
@@ -67,7 +67,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* Selected work */}
-      <section id="work" className="section" aria-labelledby="work-title">
+      <section id="work" className="section work" aria-labelledby="work-title">
         <div className="wrap">
           <div className="head">
             <span className="label" data-reveal>
@@ -97,20 +97,24 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                       <Preview media={p.preview} lang={lang} note={t(c.caseStudy.placeholder, lang)} />
                     </div>
                   </TransitionLink>
-                  <div className="project-info" data-reveal>
-                    <span className="project-index num" aria-hidden="true">
-                      {p.index}
-                    </span>
-                    <h3 className="project-title">{p.title}</h3>
-                    <div className="project-meta">
-                      <span>{t(p.category, lang)}</span>
-                      <span className="num">{p.year}</span>
+                  <div className="project-info">
+                    <div className="project-head" data-reveal>
+                      <span className="project-index num" aria-hidden="true">
+                        {p.index}
+                      </span>
+                      <h3 className="project-title">{p.title}</h3>
                     </div>
-                    <p className="body">{t(p.summary, lang)}</p>
-                    <TransitionLink href={href} title={p.title} className="text-link">
-                      {t(c.work.view, lang)}
-                      <Arrow />
-                    </TransitionLink>
+                    <div className="project-side" data-reveal data-delay={0.1}>
+                      <div className="project-meta">
+                        <span>{t(p.category, lang)}</span>
+                        <span className="num">{p.year}</span>
+                      </div>
+                      <p className="body">{t(p.summary, lang)}</p>
+                      <TransitionLink href={href} title={p.title} className="text-link">
+                        {t(c.work.view, lang)}
+                        <Arrow />
+                      </TransitionLink>
+                    </div>
                   </div>
                 </article>
               );

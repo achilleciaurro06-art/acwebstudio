@@ -25,10 +25,21 @@ export default function VoidScene() {
     let api: Awaited<ReturnType<typeof import("./createVoid").createVoid>> | null = null;
     const root = document.documentElement;
 
+    const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+    const work = document.getElementById("work");
+    const contact = document.getElementById("contact");
     const onScroll = () => {
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       api?.setScroll(scrollY / max);
-      root.style.setProperty("--dim", String(Math.min(1, Math.max(0, (scrollY - innerHeight * 0.4) / innerHeight))));
+      // Dim the crystals after the hero; let them return around the contact section.
+      const leave = clamp01((scrollY - innerHeight * 0.4) / innerHeight);
+      const back = contact ? clamp01((innerHeight - contact.getBoundingClientRect().top) / innerHeight) : 0;
+      root.style.setProperty("--dim", String(leave * (1 - back * 0.65)));
+      // The opaque work section hides the scene entirely: stop rendering meanwhile.
+      if (work) {
+        const r = work.getBoundingClientRect();
+        api?.setActive(!(r.top <= 0 && r.bottom >= innerHeight));
+      }
     };
     const onPointer = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;

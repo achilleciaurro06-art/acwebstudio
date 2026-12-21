@@ -44,3 +44,6 @@ next-env.d.ts
 
 # local tooling
 .claude/
+
+# source media (rebuild public/media with scripts/prepare-media.ps1)
+/assets-src/

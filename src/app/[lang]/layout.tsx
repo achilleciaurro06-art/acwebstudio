@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Nav from "@/components/Nav";
@@ -10,7 +10,7 @@ import Cursor from "@/components/Cursor";
 import { copy, contact } from "@/content/site";
 import { hasLocale, locales, siteUrl, t } from "@/lib/i18n";
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       locale: lang === "it" ? "it_IT" : "en_GB",
       title: t(copy.meta.title, lang),
       description: t(copy.meta.description, lang),
-      images: [{ url: "/media/next-generation/cover.webp", width: 1920, height: 1080 }],
+      images: [{ url: "/media/nova/cover.webp", width: 1920, height: 1080 }],
     },
     twitter: { card: "summary_large_image" },
   };

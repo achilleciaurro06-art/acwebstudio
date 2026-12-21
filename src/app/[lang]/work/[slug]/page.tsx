@@ -66,7 +66,9 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
           </TransitionLink>
           <Words as="h1" id="cs-title" text={p.title} className="display" intro />
           <div className="cs-cover-meta" data-intro-fade>
-            <span className="num">{p.index} / 04</span>
+            <span className="num">
+              {p.index} / {String(projects.length).padStart(2, "0")}
+            </span>
             <span>{t(p.category, lang)}</span>
             <span>{t(copy.work.concept, lang)}</span>
             <span className="num">{p.year}</span>
@@ -113,7 +115,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             {step()} — {t(cs.concept, lang)}
           </span>
           <div>
-            <p className="body" data-reveal style={{ fontSize: "clamp(18px,1.5vw,21px)" }}>
+            <p className="cs-text" data-reveal>
               {t(p.concept, lang)}
             </p>
             <ol className="objectives">
@@ -135,7 +137,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             {step()} — {t(cs.direction, lang)}
           </span>
           <div>
-            <p className="body" data-reveal style={{ fontSize: "clamp(18px,1.5vw,21px)" }}>
+            <p className="cs-text" data-reveal>
               {t(p.direction, lang)}
             </p>
             <div className="palette" data-reveal>
@@ -158,7 +160,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             <span className="label" data-reveal>
               {step()} — {t(cs.development, lang)}
             </span>
-            <p className="body" data-reveal style={{ fontSize: "clamp(18px,1.5vw,21px)" }}>
+            <p className="cs-text" data-reveal>
               {t(p.development, lang)}
             </p>
           </div>
@@ -176,7 +178,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
       </section>
 
       {/* 6. 3D and animation */}
-      {p.motion && p.motion.media.kind === "video" && (
+      {p.motion && p.motion.media.kind !== "placeholder" && (
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="cs-split">
@@ -184,7 +186,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
                 {step()} — {t(cs.motion, lang)}
               </span>
               <div>
-                <p className="body" data-reveal style={{ fontSize: "clamp(18px,1.5vw,21px)" }}>
+                <p className="cs-text" data-reveal>
                   {t(p.motion.text, lang)}
                 </p>
                 <dl className="details" data-reveal>
@@ -197,26 +199,67 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
                 </dl>
               </div>
             </div>
-            <Film
-              src={p.motion.media.src}
-              poster={p.motion.media.poster}
-              alt={t(p.motion.media.alt, lang)}
-              labels={{ play: t(cs.play, lang), pause: t(cs.pause, lang) }}
-            />
+            {p.motion.media.kind === "video" ? (
+              <Film
+                src={p.motion.media.src}
+                poster={p.motion.media.poster}
+                alt={t(p.motion.media.alt, lang)}
+                labels={{ play: t(cs.play, lang), pause: t(cs.pause, lang) }}
+              />
+            ) : (
+              <div className="film" data-clip>
+                <Image src={p.motion.media.src} alt={t(p.motion.media.alt, lang)} fill sizes="100vw" />
+              </div>
+            )}
           </div>
         </section>
       )}
 
-      {/* 7–8. Website and demo */}
+      {/* 7. Website presentation: real frames of the published demo */}
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <span className="label" data-reveal>
-            {step()} — {t(cs.website, lang)}
-          </span>
+          <div className="cs-split">
+            <span className="label" data-reveal>
+              {step()} — {t(cs.website, lang)}
+            </span>
+            <div>
+              <p className="cs-text" data-reveal>
+                {t(p.website, lang)}
+              </p>
+              <p className="body" data-reveal style={{ marginTop: 16, fontSize: 15 }}>
+                {t(cs.frames, lang)}
+              </p>
+            </div>
+          </div>
+          <div className="site-frames" data-count={p.site.length}>
+            {p.site.map((f) => (
+              <figure className="browser" key={f.src} data-reveal>
+                <div className="browser-bar" aria-hidden="true">
+                  <i>
+                    <b />
+                  </i>
+                  <span>{p.demo ? new URL(p.demo).host : ""}</span>
+                </div>
+                <div className="browser-shot">
+                  <Image src={f.src} alt={t(f.caption, lang)} fill sizes="(max-width: 760px) 100vw, 60vw" />
+                </div>
+                <figcaption>{t(f.caption, lang)}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Demo link and project notes */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap">
           <div className="website-box" data-reveal>
-            <p className="body" style={{ fontSize: "clamp(18px,1.5vw,21px)", maxWidth: "52ch" }}>
-              {t(p.website, lang)}
-            </p>
+            <div style={{ display: "grid", gap: 10, maxWidth: "60ch" }}>
+              <span className="label">{t(cs.notes, lang)}</span>
+              <p className="body" style={{ fontSize: 17 }}>
+                {t(p.credits, lang)}
+              </p>
+            </div>
             {p.demo && (
               <a className="btn btn-primary" href={p.demo} target="_blank" rel="noopener noreferrer">
                 {t(cs.demo, lang)}

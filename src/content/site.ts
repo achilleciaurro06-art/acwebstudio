@@ -49,10 +49,10 @@ export const copy = {
   },
   work: {
     label: { it: "Lavori selezionati", en: "Selected work" },
-    title: { it: "Quattro concept, un solo standard.", en: "Four concepts, one standard." },
+    title: { it: "Quattro progetti, un solo standard.", en: "Four projects, one standard." },
     text: {
-      it: "Progetti di ricerca dello studio: mostrano come uniamo 3D, motion e sviluppo web. Sono concept dimostrativi, non commesse di clienti.",
-      en: "Studio research projects that show how we combine 3D, motion and web development. They are demonstration concepts, not client commissions.",
+      it: "Progetti di ricerca dello studio, tutti online: mostrano come uniamo 3D, motion e sviluppo web. Sono concept dimostrativi con marchi di fantasia, non commesse di clienti.",
+      en: "Studio research projects, all live online, showing how we combine 3D, motion and web development. They are demonstration concepts with fictional brands, not client commissions.",
     },
     concept: { it: "Concept", en: "Concept" },
     view: { it: "Apri il case study", en: "View case study" },
@@ -214,6 +214,11 @@ export const copy = {
       it: "Segnaposto: render finale in arrivo",
       en: "Placeholder: final render pending",
     },
+    frames: {
+      it: "Fotogrammi reali del sito pubblicato, catturati dalla demo online.",
+      en: "Real frames of the published site, captured from the live demo.",
+    },
+    notes: { it: "Come è fatto", en: "How it was made" },
     play: { it: "Riproduci il film", en: "Play the film" },
     pause: { it: "Metti in pausa", en: "Pause" },
   },
