@@ -36,9 +36,9 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "ponente",
+    slug: "demo-1",
     index: "01",
-    title: "Ponente",
+    title: "demo 1",
     category: { it: "Architettura · sito a scorrimento cinematografico", en: "Architecture · cinematic scroll site" },
     summary: {
       it: "Prototipo di sito per una torre residenziale di 46 piani sul mare: la torre si compone mentre scorri.",
@@ -133,9 +133,9 @@ export const projects: Project[] = [
     demo: "https://ponente-two.vercel.app",
   },
   {
-    slug: "vyro",
+    slug: "demo-2",
     index: "02",
-    title: "VYRO",
+    title: "demo 2",
     category: { it: "Prodotto · Blender + esperienza 3D", en: "Product · Blender + 3D experience" },
     summary: {
       it: "Una lattina di energy drink modellata in Blender e un sito in cui cade, gira e atterra seguendo lo scroll.",
@@ -225,9 +225,9 @@ export const projects: Project[] = [
     demo: "https://vyro-website-snowy.vercel.app",
   },
   {
-    slug: "vetta",
+    slug: "demo-3",
     index: "03",
-    title: "Vetta",
+    title: "demo 3",
     category: { it: "Prodotto · 3D in tempo reale", en: "Product · real-time 3D" },
     summary: {
       it: "Una maschera da sci in cima al Monte Rosa: un'esperienza 3D in cui la camera scopre il prodotto mentre scorri.",
@@ -320,9 +320,9 @@ export const projects: Project[] = [
     demo: "https://vetta-4634.vercel.app",
   },
   {
-    slug: "nova",
+    slug: "demo-4",
     index: "04",
-    title: "NOVA",
+    title: "demo 4",
     category: { it: "Prodotto · Blender + sito immersivo", en: "Product · Blender + immersive site" },
     summary: {
       it: "NØVA, una borraccia smart immaginaria: film di prodotto in Blender e un sito di lancio immersivo.",
@@ -356,8 +356,8 @@ export const projects: Project[] = [
     disciplines: { it: "Modellazione 3D, animazione, sviluppo web", en: "3D modelling, animation, web development" },
     status: { it: "Concept · demo online", en: "Concept · demo online" },
     intro: {
-      it: "NØVA è una borraccia smart immaginata dallo studio: guaina in titanio, anello luminoso che ricorda quando bere e un display della temperatura. Un oggetto tecnico che deve sembrare desiderabile prima ancora di essere spiegato.",
-      en: "NØVA is a smart bottle imagined by the studio: a titanium sleeve, a light ring that reminds you to drink and a temperature display. A technical object that has to feel desirable before it is even explained.",
+      it: "NØVA è una borraccia smart che ho immaginato io: guaina in titanio, anello luminoso che ricorda quando bere e un display della temperatura. Un oggetto tecnico che deve sembrare desiderabile prima ancora di essere spiegato.",
+      en: "NØVA is a smart bottle I imagined: a titanium sleeve, a light ring that reminds you to drink and a temperature display. A technical object that has to feel desirable before it is even explained.",
     },
     concept: {
       it: "Presentare un prodotto che non esiste ancora come se fosse già sullo scaffale di un negozio premium. Il modello 3D sostituisce il servizio fotografico: ogni inquadratura, materiale e luce è sotto controllo.",

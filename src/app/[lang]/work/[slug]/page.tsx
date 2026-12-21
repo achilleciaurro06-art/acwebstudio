@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Monitor from "@/components/Monitor";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import Words from "@/components/Words";
@@ -115,7 +116,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             {step()} — {t(cs.concept, lang)}
           </span>
           <div>
-            <p className="cs-text" data-reveal>
+            <p className="cs-text" data-scrub>
               {t(p.concept, lang)}
             </p>
             <ol className="objectives">
@@ -137,7 +138,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             {step()} — {t(cs.direction, lang)}
           </span>
           <div>
-            <p className="cs-text" data-reveal>
+            <p className="cs-text" data-scrub>
               {t(p.direction, lang)}
             </p>
             <div className="palette" data-reveal>
@@ -160,7 +161,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             <span className="label" data-reveal>
               {step()} — {t(cs.development, lang)}
             </span>
-            <p className="cs-text" data-reveal>
+            <p className="cs-text" data-scrub>
               {t(p.development, lang)}
             </p>
           </div>
@@ -186,7 +187,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
                 {step()} — {t(cs.motion, lang)}
               </span>
               <div>
-                <p className="cs-text" data-reveal>
+                <p className="cs-text" data-scrub>
                   {t(p.motion.text, lang)}
                 </p>
                 <dl className="details" data-reveal>
@@ -223,7 +224,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
               {step()} — {t(cs.website, lang)}
             </span>
             <div>
-              <p className="cs-text" data-reveal>
+              <p className="cs-text" data-scrub>
                 {t(p.website, lang)}
               </p>
               <p className="body" data-reveal style={{ marginTop: 16, fontSize: 15 }}>
@@ -233,16 +234,13 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
           </div>
           <div className="site-frames" data-count={p.site.length}>
             {p.site.map((f) => (
-              <figure className="browser" key={f.src} data-reveal>
-                <div className="browser-bar" aria-hidden="true">
-                  <i>
-                    <b />
-                  </i>
-                  <span>{p.demo ? new URL(p.demo).host : ""}</span>
-                </div>
-                <div className="browser-shot">
-                  <Image src={f.src} alt={t(f.caption, lang)} fill sizes="(max-width: 760px) 100vw, 60vw" />
-                </div>
+              <figure className="site-frame" key={f.src} data-reveal>
+                <Monitor
+                  src={f.src}
+                  alt={t(f.caption, lang)}
+                  host={p.demo ? new URL(p.demo).host : undefined}
+                  sizes="(max-width: 760px) 92vw, 44vw"
+                />
                 <figcaption>{t(f.caption, lang)}</figcaption>
               </figure>
             ))}

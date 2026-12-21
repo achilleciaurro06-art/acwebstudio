@@ -16,13 +16,12 @@ export const ArrowLeft = () => (
   </svg>
 );
 
-/** Studio mark: a single glass block, the same object that floats in the void. */
+/** AC monogram (from the logo artwork). Light version on dark pages, dark on the light theme. */
 export const Mark = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-    <path d="M16 2.5 28 9.3v13.4L16 29.5 4 22.7V9.3Z" fill="#0B1220" />
-    <path d="M16 2.5 28 9.3 16 16 4 9.3Z" fill="#B9D9FF" opacity=".9" />
-    <path d="M4 9.3 16 16v13.5L4 22.7Z" fill="#397BFF" opacity=".85" />
-    <path d="M28 9.3 16 16v13.5l12-6.8Z" fill="#6A4BFF" opacity=".75" />
-    <path d="M16 2.5 28 9.3v13.4L16 29.5 4 22.7V9.3Z" fill="none" stroke="rgba(238,243,250,.55)" strokeWidth=".8" />
-  </svg>
+  <span className={className} aria-hidden="true">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className="mark-light" src="/brand/logo-light.png" alt="" width={661} height={365} />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className="mark-dark" src="/brand/logo-dark.png" alt="" width={661} height={365} />
+  </span>
 );

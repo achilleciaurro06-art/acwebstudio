@@ -2,25 +2,13 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import VoidScene from "@/components/void/VoidScene";
 import Words from "@/components/Words";
+import Monitor from "@/components/Monitor";
 import ContactForm from "@/components/ContactForm";
-import { LoopVideo } from "@/components/Media";
 import { TransitionLink } from "@/components/motion/Transition";
 import { Arrow, ArrowUpRight } from "@/components/Icons";
 import { area, contact, copy } from "@/content/site";
-import { projects, type Media } from "@/content/projects";
-import { hasLocale, t, type Locale } from "@/lib/i18n";
-
-function Preview({ media, lang, note }: { media: Media; lang: Locale; note: string }) {
-  if (media.kind === "video") return <LoopVideo src={media.src} poster={media.poster} alt={t(media.alt, lang)} />;
-  if (media.kind === "image")
-    return <Image src={media.src} alt={t(media.alt, lang)} fill sizes="(max-width: 900px) 100vw, 84vw" />;
-  return (
-    <div className="ph" role="img" aria-label={t(media.alt, lang)}>
-      <span className="ph-word">{media.label}</span>
-      <span className="ph-note">{note}</span>
-    </div>
-  );
-}
+import { projects } from "@/content/projects";
+import { hasLocale, t } from "@/lib/i18n";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -74,7 +62,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {t(c.work.label, lang)}
             </span>
             <Words id="work-title" text={t(c.work.title, lang)} className="h2" />
-            <p className="body" data-reveal>
+            <p className="body lead-scrub" data-scrub>
               {t(c.work.text, lang)}
             </p>
           </div>
@@ -93,8 +81,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     aria-label={`${p.title} — ${t(c.work.view, lang)}`}
                   >
                     <span className="project-tag">{t(c.work.concept, lang)}</span>
+                    {p.cover.kind === "image" && (
+                      <Image className="stage-bg" src={p.cover.src} alt="" fill sizes="40vw" aria-hidden="true" />
+                    )}
                     <div className="frame">
-                      <Preview media={p.preview} lang={lang} note={t(c.caseStudy.placeholder, lang)} />
+                      <Monitor
+                        src={p.site[0].src}
+                        alt={t(p.site[0].caption, lang)}
+                        host={p.demo ? new URL(p.demo).host : undefined}
+                        sizes="(max-width: 900px) 90vw, 56vw"
+                      />
                     </div>
                   </TransitionLink>
                   <div className="project-info">
@@ -102,7 +98,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                       <span className="project-index num" aria-hidden="true">
                         {p.index}
                       </span>
-                      <h3 className="project-title">{p.title}</h3>
+                      <h3 className="project-title" data-drift={Number(p.index) % 2 ? 1 : -1}>{p.title}</h3>
                     </div>
                     <div className="project-side" data-reveal data-delay={0.1}>
                       <div className="project-meta">
@@ -179,7 +175,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
           <div className="about-body" data-reveal>
             {c.about.body.map((p, i) => (
-              <p key={i}>{t(p, lang)}</p>
+              <p key={i} data-scrub>{t(p, lang)}</p>
             ))}
             <dl className="points">
               {c.about.points.map((p, i) => (
@@ -203,7 +199,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </span>
             <div style={{ height: 32 }} />
             <Words id="contact-title" text={t(c.contact.title, lang)} className="display" />
-            <p className="lead" style={{ marginTop: 32 }} data-reveal>
+            <p className="lead" style={{ marginTop: 32 }} data-scrub>
               {t(c.contact.text, lang)}
             </p>
             <div className="direct" data-reveal>

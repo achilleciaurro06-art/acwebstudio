@@ -12,7 +12,7 @@ npm run dev
 ## Structure
 
 - `src/content/site.ts` — every piece of copy, in Italian and English.
-- `src/content/projects.ts` — the four case studies: Ponente, VYRO, Vetta, NOVA (text, media, theme, real site frames, credits, demo links). Facts come from each project's own repository and live site.
+- `src/content/projects.ts` — the four case studies, shown publicly as `demo 1`–`demo 4` (sources: Ponente, VYRO, Vetta, NOVA) (text, media, theme, real site frames, credits, demo links). Facts come from each project's own repository and live site.
 - `src/app/[lang]/page.tsx` — homepage. `src/app/[lang]/work/[slug]/page.tsx` — reusable case study.
 - `src/components/void/createVoid.ts` — the hero's optical crystal (Three.js): chamfered blocks, prisms and
   frames in colourless high-transmission glass (`MeshPhysicalMaterial`: transmission, IOR 1.6, dispersion,
@@ -21,6 +21,7 @@ npm run dev
   transmission pass only sees opaque objects. Two tiers: `high`, and `lite` (phones, low-power devices: fewer
   objects, half-resolution refraction, no dispersion, ~30 fps). No WebGL or data saver: CSS fallback.
   Reduced motion: still frame that follows scroll. Rendering pauses while the projects section covers it.
+- `public/brand/` — logo (AC monogram) in light and dark versions, generated from `assets-src/brand/logo-source.png` by `scripts/make-logo.cjs`, which also writes `src/app/icon.png`.
 - `src/components/motion/` — entrance and scroll animation via `data-*` attributes, page curtain transition.
 - `src/app/api/contact/route.ts` — contact form → Resend.
 - `scripts/capture-demos.mjs` — captures real frames of the four live demos with headless Edge

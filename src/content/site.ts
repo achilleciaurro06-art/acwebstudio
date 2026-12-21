@@ -25,7 +25,7 @@ export const copy = {
     work: { it: "Lavori", en: "Work" },
     services: { it: "Servizi", en: "Services" },
     process: { it: "Metodo", en: "Process" },
-    about: { it: "Studio", en: "Studio" },
+    about: { it: "Chi sono", en: "About" },
     contact: { it: "Contatti", en: "Contact" },
     menu: { it: "Menu", en: "Menu" },
     close: { it: "Chiudi", en: "Close" },
@@ -34,16 +34,16 @@ export const copy = {
     switchLang: { it: "Read in English", en: "Leggi in italiano" },
   },
   hero: {
-    label: { it: "Studio digitale · Nord Italia", en: "Digital studio · Northern Italy" },
+    label: { it: "Designer e sviluppatore web · Nord Italia", en: "Web designer and developer · Northern Italy" },
     title: {
-      it: "Creiamo esperienze digitali che fanno crescere le aziende.",
-      en: "We build digital experiences that move businesses forward.",
+      it: "Creo esperienze digitali che fanno crescere le aziende.",
+      en: "I build digital experiences that move businesses forward.",
     },
     text: {
-      it: "Siti web premium, sviluppo creativo ed esperienze digitali immersive, progettati per far emergere le aziende.",
-      en: "Premium websites, creative development and immersive digital experiences designed to make businesses stand out.",
+      it: "Siti web premium, sviluppo creativo ed esperienze digitali immersive, che progetto e sviluppo da solo per far emergere la tua azienda.",
+      en: "Premium websites, creative development and immersive digital experiences that I design and build myself to make your business stand out.",
     },
-    primary: { it: "Esplora i lavori", en: "Explore our work" },
+    primary: { it: "Esplora i lavori", en: "Explore my work" },
     secondary: { it: "Inizia un progetto", en: "Start a project" },
     scroll: { it: "Scorri", en: "Scroll" },
   },
@@ -51,8 +51,8 @@ export const copy = {
     label: { it: "Lavori selezionati", en: "Selected work" },
     title: { it: "Quattro progetti, un solo standard.", en: "Four projects, one standard." },
     text: {
-      it: "Progetti di ricerca dello studio, tutti online: mostrano come uniamo 3D, motion e sviluppo web. Sono concept dimostrativi con marchi di fantasia, non commesse di clienti.",
-      en: "Studio research projects, all live online, showing how we combine 3D, motion and web development. They are demonstration concepts with fictional brands, not client commissions.",
+      it: "Progetti di ricerca personali, tutti online: mostrano come unisco 3D, motion e sviluppo web. Sono concept dimostrativi con marchi di fantasia, non commesse di clienti.",
+      en: "Personal research projects, all live online, showing how I combine 3D, motion and web development. They are demonstration concepts with fictional brands, not client commissions.",
     },
     concept: { it: "Concept", en: "Concept" },
     view: { it: "Apri il case study", en: "View case study" },
@@ -61,8 +61,8 @@ export const copy = {
   services: {
     label: { it: "Servizi", en: "Services" },
     title: {
-      it: "Prima di tutto, siti web che lavorano per l'azienda.",
-      en: "Websites that work for the business, first.",
+      it: "Prima di tutto, siti web che lavorano per la tua azienda.",
+      en: "Websites that work for your business, first.",
     },
     items: [
       {
@@ -101,51 +101,51 @@ export const copy = {
     steps: [
       {
         title: { it: "Scoperta", en: "Discovery" },
-        text: { it: "Capire l'azienda e i suoi obiettivi.", en: "Understanding the business and its objectives." },
+        text: { it: "Ascolto l'azienda e capisco i suoi obiettivi.", en: "I listen to the business and learn its objectives." },
       },
       {
         title: { it: "Strategia", en: "Strategy" },
         text: {
-          it: "Definire struttura, posizionamento e direzione digitale.",
-          en: "Defining structure, positioning and digital direction.",
+          it: "Definisco struttura, posizionamento e direzione digitale.",
+          en: "I define structure, positioning and digital direction.",
         },
       },
       {
         title: { it: "Design", en: "Design" },
         text: {
-          it: "Sviluppare l'identità visiva e l'esperienza utente.",
-          en: "Developing the visual identity and user experience.",
+          it: "Disegno l'identità visiva e l'esperienza utente.",
+          en: "I design the visual identity and user experience.",
         },
       },
       {
         title: { it: "Sviluppo", en: "Development" },
         text: {
-          it: "Costruire il sito e implementare le interazioni.",
-          en: "Building the website and implementing interactions.",
+          it: "Costruisco il sito e sviluppo le interazioni.",
+          en: "I build the website and its interactions.",
         },
       },
       {
         title: { it: "Lancio", en: "Launch" },
-        text: { it: "Test, ottimizzazione e pubblicazione.", en: "Testing, optimisation and publication." },
+        text: { it: "Testo, ottimizzo e pubblico.", en: "I test, optimise and publish." },
       },
     ],
   },
   about: {
-    label: { it: "Lo studio", en: "The studio" },
-    title: { it: "Uno studio, un solo interlocutore.", en: "One studio. One person you talk to." },
+    label: { it: "Chi sono", en: "About me" },
+    title: { it: "Una persona, dall'idea al sito online.", en: "One person, from idea to live site." },
     body: [
       {
-        it: "AC Web Studio unisce design, tecnologia e creatività per costruire siti web che comunicano il valore di un'azienda: cosa fa, come lo fa e perché sceglierla.",
-        en: "AC Web Studio combines design, technology and creativity to build websites that communicate the value of a business: what it does, how it does it and why it is worth choosing.",
+        it: "AC Web Studio è il mio studio: unisco design, tecnologia e creatività per costruire siti web che comunicano il valore di un'azienda: cosa fa, come lo fa e perché sceglierla.",
+        en: "AC Web Studio is my studio: I combine design, technology and creativity to build websites that communicate the value of a business: what it does, how it does it and why it is worth choosing.",
       },
       {
-        it: "Non ci sono account manager né passaggi di mano. Il fondatore segue ogni progetto in prima persona, dalla prima chiamata alla messa online: parli sempre con chi progetta e sviluppa il tuo sito.",
-        en: "There are no account managers and no hand-offs. The founder follows every project personally, from the first call to launch: you always speak with the person designing and building your site.",
+        it: "Lavoro da solo: niente account manager né passaggi di mano. Seguo ogni progetto in prima persona, dalla prima chiamata alla messa online, e parli sempre con me, cioè con chi progetta e sviluppa il tuo sito.",
+        en: "I work alone: no account managers, no hand-offs. I follow every project personally, from the first call to launch, and you always talk to me, the person designing and building your site.",
       },
     ],
     points: [
-      { k: { it: "Contatto", en: "Contact" }, v: { it: "Diretto con il fondatore", en: "Directly with the founder" } },
-      { k: { it: "Design e codice", en: "Design and code" }, v: { it: "Nello stesso studio", en: "Under one roof" } },
+      { k: { it: "Contatto", en: "Contact" }, v: { it: "Diretto, sempre con me", en: "Direct, always with me" } },
+      { k: { it: "Design e codice", en: "Design and code" }, v: { it: "Fatti da me", en: "Both done by me" } },
       { k: { it: "Zona", en: "Area" }, v: { it: "Novara · VCO · Varese · Milano", en: "Novara · VCO · Varese · Milan" } },
     ],
   },
@@ -207,8 +207,8 @@ export const copy = {
     year: { it: "Anno", en: "Year" },
     status: { it: "Stato", en: "Status" },
     conceptNote: {
-      it: "Concept dimostrativo dello studio, non realizzato per un cliente.",
-      en: "Studio demonstration concept, not produced for a client.",
+      it: "Concept dimostrativo personale, non realizzato per un cliente.",
+      en: "Personal demonstration concept, not produced for a client.",
     },
     placeholder: {
       it: "Segnaposto: render finale in arrivo",

@@ -82,7 +82,7 @@ export default function Nav({ lang, labels, email }: { lang: Locale; labels: Lab
         <div className="wrap">
           <Link href={home} className="brand" aria-label={labels.home}>
             <Mark className="brand-mark" />
-            <span>AC Web Studio</span>
+            <span>web studio</span>
           </Link>
           <nav aria-label="Main">
             <ul className="nav-links">

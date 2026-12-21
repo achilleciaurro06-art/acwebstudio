@@ -16,6 +16,8 @@ gsap.registerPlugin(ScrollTrigger);
  *  [data-clip]         image wipes open when scrolled into view
  *  [data-parallax]     child .frame drifts while the block crosses the viewport
  *  [data-progress]     sets --p from 0 to 1 while scrolled through
+ *  [data-scrub]        plain-text paragraph lights up word by word with scroll
+ *  [data-drift]        large title slides sideways with scroll (1 or -1)
  */
 export default function Motion() {
   const pathname = usePathname();
@@ -81,6 +83,48 @@ export default function Motion() {
           frame,
           { yPercent: -5 },
           { yPercent: 5, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
+        );
+      });
+
+      // Paragraphs light up word by word as they scroll through the viewport.
+      gsap.utils.toArray<HTMLElement>("[data-scrub]").forEach((el) => {
+        if (!el.dataset.split) {
+          const words = (el.textContent ?? "").split(/(\s+)/);
+          el.textContent = "";
+          for (const w of words) {
+            if (/^\s+$/.test(w) || !w) el.append(w);
+            else {
+              const s = document.createElement("span");
+              s.className = "sw";
+              s.textContent = w;
+              el.append(s);
+            }
+          }
+          el.dataset.split = "1";
+        }
+        gsap.fromTo(
+          el.querySelectorAll(".sw"),
+          { opacity: 0.16 },
+          {
+            opacity: 1,
+            ease: "none",
+            stagger: 0.08,
+            scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 45%", scrub: 0.6 },
+          },
+        );
+      });
+
+      // Large titles drift sideways while they cross the screen.
+      gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
+        const dir = Number(el.dataset.drift || 1);
+        gsap.fromTo(
+          el,
+          { xPercent: 7 * dir },
+          {
+            xPercent: -7 * dir,
+            ease: "none",
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
+          },
         );
       });
 

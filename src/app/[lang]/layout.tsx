@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Sora } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Nav from "@/components/Nav";
@@ -10,7 +10,7 @@ import Cursor from "@/components/Cursor";
 import { copy, contact } from "@/content/site";
 import { hasLocale, locales, siteUrl, t } from "@/lib/i18n";
 
-const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const sans = Sora({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
