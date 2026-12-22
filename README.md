@@ -28,9 +28,11 @@ npm run dev
 - `scripts/prepare-media.ps1` — rebuilds `public/media` from the source files and captures (needs ffmpeg).
   Sources live in `assets-src/` (git-ignored) and in the sibling project folders.
 
-## Contact
+## Contact form
 
-There is no form: the contact section links straight to email, WhatsApp and Instagram (`contact` in `src/content/site.ts`).
+Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`. On Vercel, add the same variables under
+Settings → Environment Variables. Without a key the form shows a clear error with the email address,
+never a fake success. To send from `studio@madebyac.art`, verify the domain in Resend and set `CONTACT_FROM`.
 
 ## Honesty notes
 

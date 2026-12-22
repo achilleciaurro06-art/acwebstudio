@@ -1170,8 +1170,8 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
 }
 .direct {
   display: grid;
-  align-content: end;
   gap: 0;
+  margin-top: 48px;
 }
 .direct .label {
   margin-bottom: 18px;
@@ -1205,6 +1205,117 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
   letter-spacing: 0.06em;
   color: var(--faint);
   min-width: 130px;
+}
+
+.form {
+  display: grid;
+  gap: 28px;
+  padding: clamp(24px, 3.4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: linear-gradient(160deg, rgba(17, 28, 48, 0.6), rgba(8, 11, 18, 0.6));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field label {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+.field label small {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--faint);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  font-size: 20px;
+  font-weight: 500;
+  padding: 12px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(185, 217, 255, 0.25);
+  border-radius: 0;
+  transition: border-color 0.3s;
+}
+.field textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--ice);
+}
+.field input:focus-visible,
+.field textarea:focus-visible {
+  box-shadow: 0 1px 0 0 var(--ice);
+}
+.field[data-invalid="true"] input,
+.field[data-invalid="true"] textarea {
+  border-color: #ff8a9b;
+}
+.field-error {
+  font-size: 14px;
+  color: #ffb3bf;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.form-foot p {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 14px;
+  color: var(--faint);
+}
+.form .btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.status {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 4px;
+  font-size: 16px;
+}
+.status[data-kind="ok"] {
+  background: rgba(57, 123, 255, 0.14);
+  border: 1px solid rgba(185, 217, 255, 0.35);
+}
+.status[data-kind="error"] {
+  background: rgba(255, 120, 140, 0.1);
+  border: 1px solid rgba(255, 160, 175, 0.4);
+}
+.status a {
+  text-decoration: underline;
+}
+@media (max-width: 960px) {
+  .contact-grid,
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Footer ---------- */

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import VoidScene from "@/components/void/VoidScene";
 import Words from "@/components/Words";
 import Monitor from "@/components/Monitor";
+import ContactForm from "@/components/ContactForm";
 import { TransitionLink } from "@/components/motion/Transition";
 import { Arrow, ArrowUpRight } from "@/components/Icons";
 import { area, contact, copy } from "@/content/site";
@@ -213,26 +214,47 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="lead" style={{ marginTop: 32 }} data-scrub>
               {t(c.contact.text, lang)}
             </p>
-          </div>
-          <div className="direct" data-reveal>
-            <span className="label" style={{ marginBottom: 8 }}>
-              {t(c.contact.direct, lang)}
-            </span>
-            <a href={`mailto:${contact.email}`}>
-              <span>Email</span>
-              {contact.email}
-            </a>
-            <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
-              <span>Instagram</span>
-              {contact.instagramHandle}
-              <ArrowUpRight />
-            </a>
-            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
-              <span>WhatsApp</span>
-              {contact.whatsappLabel}
-              <ArrowUpRight />
-            </a>
-          </div>
+            <div className="direct" data-reveal>
+              <span className="label" style={{ marginBottom: 8 }}>
+                {t(c.contact.direct, lang)}
+              </span>
+              <a href={`mailto:${contact.email}`}>
+                <span>Email</span>
+                {contact.email}
+              </a>
+              <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
+                <span>Instagram</span>
+                {contact.instagramHandle}
+                <ArrowUpRight />
+              </a>
+              <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
+                <span>WhatsApp</span>
+                {contact.whatsappLabel}
+                <ArrowUpRight />
+              </a>
+            </div>
+            </div>
+          <ContactForm
+            lang={lang}
+            email={contact.email}
+            labels={{
+              name: t(c.contact.name, lang),
+              company: t(c.contact.company, lang),
+              email: t(c.contact.email, lang),
+              message: t(c.contact.message, lang),
+              optional: t(c.contact.optional, lang),
+              send: t(c.contact.send, lang),
+              sending: t(c.contact.sending, lang),
+              success: t(c.contact.success, lang),
+              error: t(c.contact.error, lang),
+              privacy: t(c.contact.privacy, lang),
+              errors: {
+                name: t(c.contact.errors.name, lang),
+                email: t(c.contact.errors.email, lang),
+                message: t(c.contact.errors.message, lang),
+              },
+            }}
+          />
         </div>
       </section>
     </main>
