@@ -59,9 +59,20 @@ export default function Nav({ lang, labels, email }: { lang: Locale; labels: Lab
     setOpen(false);
   }
 
+  // The menu is a small panel in the top-right corner: the page stays visible and scrollable.
+  // It closes on Escape, on a click outside it, and when the page scrolls.
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
     if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (!sheet.current?.contains(t) && !btn.current?.contains(t)) setOpen(false);
+    };
+    const y0 = scrollY;
+    const onScroll = () => {
+      if (Math.abs(scrollY - y0) > 60) setOpen(false);
+    };
+    addEventListener("pointerdown", onDown);
+    addEventListener("scroll", onScroll, { passive: true });
     const raf = requestAnimationFrame(() => sheet.current?.querySelector<HTMLElement>("a")?.focus());
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -73,6 +84,8 @@ export default function Nav({ lang, labels, email }: { lang: Locale; labels: Lab
     return () => {
       cancelAnimationFrame(raf);
       removeEventListener("keydown", onKey);
+      removeEventListener("pointerdown", onDown);
+      removeEventListener("scroll", onScroll);
     };
   }, [open]);
 
