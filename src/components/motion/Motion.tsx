@@ -114,6 +114,29 @@ export default function Motion() {
         );
       });
 
+      // Hero word: letters spread apart and fade as the hero scrolls away (as in Ponente),
+      // while the bar at its foot fills.
+      gsap.utils.toArray<HTMLElement>("[data-mark]").forEach((el) => {
+        const hero = el.closest("section") ?? el;
+        gsap.fromTo(
+          el,
+          { letterSpacing: "-0.03em", opacity: 1 },
+          {
+            letterSpacing: "0.24em",
+            opacity: 0,
+            ease: "none",
+            scrollTrigger: { trigger: hero, start: "top top", end: "bottom 20%", scrub: true },
+          },
+        );
+        const bar = hero.querySelector<HTMLElement>("[data-hero-bar]");
+        if (bar)
+          gsap.fromTo(
+            bar,
+            { scaleX: 0 },
+            { scaleX: 1, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } },
+          );
+      });
+
       // Large titles drift sideways while they cross the screen.
       gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
         const dir = Number(el.dataset.drift || 1);

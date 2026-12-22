@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import VoidScene from "@/components/void/VoidScene";
 import Words from "@/components/Words";
 import Monitor from "@/components/Monitor";
-import ContactForm from "@/components/ContactForm";
 import { TransitionLink } from "@/components/motion/Transition";
 import { Arrow, ArrowUpRight } from "@/components/Icons";
 import { area, contact, copy } from "@/content/site";
@@ -19,18 +18,30 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <main id="main" className="home">
       <VoidScene />
 
-      {/* Hero */}
+      {/* Hero: one huge, wide word in the middle of the scene (as in the Ponente demo),
+          the real headline bottom-left, and a scroll bar at the foot. */}
       <section className="hero" aria-labelledby="hero-title">
-        <div className="wrap">
-          <span className="label" data-intro-fade>
-            {t(c.hero.label, lang)}
-          </span>
-          <Words as="h1" id="hero-title" text={t(c.hero.title, lang)} className="display" intro />
-          <div className="hero-row">
-            <p className="lead" data-intro-fade>
-              {t(c.hero.text, lang)}
-            </p>
-            <div className="hero-ctas" data-intro-fade>
+        <div className="hero-mark" aria-hidden="true" data-intro-fade>
+          <div data-mark>
+            <span>AC WEB</span> <span>STUDIO</span>
+          </div>
+        </div>
+        <div className="wrap hero-tag" data-intro-fade>
+          <span>{t(c.hero.label, lang)}</span>
+          <span>{t(c.hero.tag, lang)}</span>
+        </div>
+        <div className="wrap hero-bottom">
+          <Words
+            as="h1"
+            id="hero-title"
+            text={t(c.hero.title, lang)}
+            className="hero-cap"
+            accentFrom={lang === "it" ? 3 : 4}
+            intro
+          />
+          <div className="hero-side" data-intro-fade>
+            <p>{t(c.hero.text, lang)}</p>
+            <div className="hero-ctas">
               <a className="btn btn-primary" href="#work">
                 {t(c.hero.primary, lang)}
                 <Arrow />
@@ -40,16 +51,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </a>
             </div>
           </div>
-          <div className="hero-meta" data-intro-fade>
+          <div className="hero-hud" data-intro-fade>
+            <span className="hero-hint">{t(c.hero.scroll, lang)}</span>
+            <div className="hero-bar" aria-hidden="true">
+              <i data-hero-bar />
+            </div>
             <ul aria-label={lang === "it" ? "Zone servite" : "Areas served"}>
               {area.map((a) => (
                 <li key={a}>{a}</li>
               ))}
             </ul>
-            <span className="scroll-cue" aria-hidden="true">
-              {t(c.hero.scroll, lang)}
-              <i />
-            </span>
           </div>
         </div>
       </section>
@@ -202,47 +213,26 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="lead" style={{ marginTop: 32 }} data-scrub>
               {t(c.contact.text, lang)}
             </p>
-            <div className="direct" data-reveal>
-              <span className="label" style={{ marginBottom: 8 }}>
-                {t(c.contact.direct, lang)}
-              </span>
-              <a href={`mailto:${contact.email}`}>
-                <span>Email</span>
-                {contact.email}
-              </a>
-              <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
-                <span>Instagram</span>
-                {contact.instagramHandle}
-                <ArrowUpRight />
-              </a>
-              <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
-                <span>WhatsApp</span>
-                {contact.whatsappLabel}
-                <ArrowUpRight />
-              </a>
-            </div>
           </div>
-          <ContactForm
-            lang={lang}
-            email={contact.email}
-            labels={{
-              name: t(c.contact.name, lang),
-              company: t(c.contact.company, lang),
-              email: t(c.contact.email, lang),
-              message: t(c.contact.message, lang),
-              optional: t(c.contact.optional, lang),
-              send: t(c.contact.send, lang),
-              sending: t(c.contact.sending, lang),
-              success: t(c.contact.success, lang),
-              error: t(c.contact.error, lang),
-              privacy: t(c.contact.privacy, lang),
-              errors: {
-                name: t(c.contact.errors.name, lang),
-                email: t(c.contact.errors.email, lang),
-                message: t(c.contact.errors.message, lang),
-              },
-            }}
-          />
+          <div className="direct" data-reveal>
+            <span className="label" style={{ marginBottom: 8 }}>
+              {t(c.contact.direct, lang)}
+            </span>
+            <a href={`mailto:${contact.email}`}>
+              <span>Email</span>
+              {contact.email}
+            </a>
+            <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
+              <span>Instagram</span>
+              {contact.instagramHandle}
+              <ArrowUpRight />
+            </a>
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp</span>
+              {contact.whatsappLabel}
+              <ArrowUpRight />
+            </a>
+          </div>
         </div>
       </section>
     </main>

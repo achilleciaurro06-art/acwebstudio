@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Sora } from "next/font/google";
+import { Archivo, Sora } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Nav from "@/components/Nav";
@@ -11,6 +11,8 @@ import { copy, contact } from "@/content/site";
 import { hasLocale, locales, siteUrl, t } from "@/lib/i18n";
 
 const sans = Sora({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+// Wide, heavy display face for the hero lettering (same family and width axis as the Ponente demo).
+const wide = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-wide", display: "swap" });
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
@@ -60,7 +62,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   };
 
   return (
-    <html lang={lang} className={sans.variable} suppressHydrationWarning>
+    <html lang={lang} className={`${sans.variable} ${wide.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

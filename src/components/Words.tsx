@@ -7,6 +7,7 @@ export default function Words({
   className,
   intro,
   id,
+  accentFrom,
 }: {
   text: string;
   as?: ElementType;
@@ -14,6 +15,8 @@ export default function Words({
   id?: string;
   /** Animate on page load instead of on scroll. */
   intro?: boolean;
+  /** Words from this index on are wrapped in <em> (accent colour). */
+  accentFrom?: number;
 }) {
   const words = text.split(" ");
   return (
@@ -21,7 +24,13 @@ export default function Words({
       {words.map((w, i) => (
         <Fragment key={i}>
           <span className="w" aria-hidden="true">
-            <span>{w}</span>
+            {accentFrom !== undefined && i >= accentFrom ? (
+              <span>
+                <em>{w}</em>
+              </span>
+            ) : (
+              <span>{w}</span>
+            )}
           </span>
           {i < words.length - 1 ? " " : ""}
         </Fragment>

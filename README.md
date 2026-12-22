@@ -23,17 +23,14 @@ npm run dev
   Reduced motion: still frame that follows scroll. Rendering pauses while the projects section covers it.
 - `public/brand/` — logo (AC monogram) in light and dark versions, generated from `assets-src/brand/logo-source.png` by `scripts/make-logo.cjs`, which also writes `src/app/icon.png`.
 - `src/components/motion/` — entrance and scroll animation via `data-*` attributes, page curtain transition.
-- `src/app/api/contact/route.ts` — contact form → Resend.
 - `scripts/capture-demos.mjs` — captures real frames of the four live demos with headless Edge
   (`node scripts/capture-demos.mjs assets-src/captures`).
 - `scripts/prepare-media.ps1` — rebuilds `public/media` from the source files and captures (needs ffmpeg).
   Sources live in `assets-src/` (git-ignored) and in the sibling project folders.
 
-## Contact form
+## Contact
 
-Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`. On Vercel, add the same variables under
-Settings → Environment Variables. Without a key the form shows a clear error with the email address,
-never a fake success. To send from `studio@madebyac.art`, verify the domain in Resend and set `CONTACT_FROM`.
+There is no form: the contact section links straight to email, WhatsApp and Instagram (`contact` in `src/content/site.ts`).
 
 ## Honesty notes
 

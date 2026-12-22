@@ -150,20 +150,20 @@ textarea {
 .display {
   margin: 0;
   font-weight: 600;
-  font-size: clamp(50px, 8.6vw, 164px);
+  font-size: clamp(44px, 7.4vw, 144px);
   line-height: 0.9;
-  letter-spacing: -0.05em;
-  text-transform: lowercase;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
 .h2 {
   margin: 0;
   font-weight: 600;
-  font-size: clamp(46px, 7vw, 128px);
+  font-size: clamp(38px, 5.8vw, 108px);
   line-height: 0.93;
-  letter-spacing: -0.045em;
-  text-transform: lowercase;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -173,7 +173,7 @@ textarea {
   font-size: clamp(26px, 2.6vw, 40px);
   line-height: 1.05;
   letter-spacing: -0.035em;
-  text-transform: lowercase;
+  text-transform: uppercase;
 }
 
 .lead {
@@ -547,75 +547,153 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
   z-index: 2;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (composition after the Ponente demo) ---------- */
 
 .hero {
+  position: relative;
   min-height: 100svh;
-  display: flex;
-  align-items: flex-end;
-  padding-block: calc(var(--nav-h) + 40px) clamp(40px, 7vh, 88px);
-}
-.hero .wrap {
   display: grid;
-  gap: clamp(28px, 4vh, 44px);
+  grid-template-rows: auto 1fr auto;
+  padding-block: calc(var(--nav-h) + 28px) 24px;
+  overflow: clip;
 }
-.hero .display {
-  max-width: 12.5ch;
+/* The giant word: wide black Archivo, centred, see-through over the glass cubes.
+   Scrolling spreads the letters apart and fades it, as in Ponente. */
+.hero-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
 }
-.hero-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
+.hero-mark > div {
+  translate: 0 -12%;
+  font-family: var(--font-wide), var(--font);
+  font-size: clamp(44px, 10.4vw, 230px);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  text-align: center;
+  color: transparent;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(226, 216, 255, 0.36) 55%, rgba(170, 150, 255, 0.22) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+.hero-tag {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+.hero-tag span:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+.hero-bottom {
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 30%);
+  align-items: end;
+  gap: clamp(24px, 3vw, 48px) clamp(32px, 5vw, 96px);
+}
+/* The real headline, like Ponente's captions: wide uppercase, accent on the second half */
+.hero-cap {
+  margin: 0;
+  max-width: 17ch;
+  font-family: var(--font-wide), var(--font);
+  font-size: clamp(32px, 5.2vw, 96px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 40px rgba(8, 5, 12, 0.55);
+}
+.hero-cap em {
+  font-style: normal;
+  color: #b9a5ff;
+}
+.hero-side {
+  display: grid;
+  gap: 22px;
+  padding-bottom: 0.4em;
+}
+.hero-side p {
+  margin: 0;
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
 }
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
-.hero-meta {
+.hero-hud {
+  grid-column: 1 / -1;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 24px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  color: var(--faint);
-  font-size: 15px;
+  gap: 18px;
+  padding-top: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
   font-weight: 500;
-  text-transform: lowercase;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
-.hero-meta ul {
+.hero-hint {
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob {
+  50% { transform: translateY(4px); }
+}
+.hero-bar {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.hero-bar i {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.hero-hud ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
+  gap: 4px 14px;
   list-style: none;
   margin: 0;
   padding: 0;
+  color: rgba(255, 255, 255, 0.55);
 }
-.scroll-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-.scroll-cue i {
-  position: relative;
-  width: 1px;
-  height: 36px;
-  background: var(--line);
-  overflow: hidden;
-}
-.scroll-cue i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--ice);
-  animation: cue 2.4s var(--ease) infinite;
-}
-@keyframes cue {
-  0% { transform: translateY(-100%); }
-  60%, 100% { transform: translateY(100%); }
+@media (max-width: 900px) {
+  .hero-mark > div span {
+    display: block;
+  }
+  .hero-mark > div {
+    font-size: clamp(56px, 19vw, 150px);
+    translate: none;
+  }
+  .hero-mark {
+    place-items: start center;
+    padding-top: calc(var(--nav-h) + 80px);
+  }
+  .hero-side p {
+    display: none;
+  }
+  .hero-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-hud ul {
+    display: none;
+  }
 }
 
 /* ---------- Section heads ---------- */
@@ -774,11 +852,11 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
 }
 .project-title {
   margin: 0;
-  font-size: clamp(64px, 11vw, 196px);
+  font-size: clamp(56px, 9.4vw, 172px);
   font-weight: 600;
-  line-height: 0.86;
-  letter-spacing: -0.05em;
-  text-transform: lowercase;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
   text-shadow: 0 10px 60px rgba(5, 7, 12, 0.5);
 }
 .project-meta {
@@ -900,11 +978,11 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
 }
 .service h3 {
   margin: 0;
-  font-size: clamp(38px, 5.2vw, 88px);
+  font-size: clamp(30px, 4.2vw, 72px);
   font-weight: 600;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
   line-height: 0.95;
-  text-transform: lowercase;
+  text-transform: uppercase;
   transition: color 0.4s, transform 0.6s var(--ease);
 }
 .service:hover h3 {
@@ -979,8 +1057,8 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
   font-size: clamp(30px, 2.8vw, 46px);
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.05em;
-  text-transform: lowercase;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
 }
 .step p {
   margin: 0;
@@ -1082,13 +1160,21 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(48px, 7vw, 120px);
 }
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .contact .display {
   font-size: clamp(44px, 6.4vw, 104px);
 }
 .direct {
   display: grid;
-  gap: 4px;
-  margin-top: 48px;
+  align-content: end;
+  gap: 0;
+}
+.direct .label {
+  margin-bottom: 18px;
 }
 .direct a {
   display: inline-flex;
@@ -1096,131 +1182,29 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
   gap: 12px;
   min-height: 44px;
   width: fit-content;
-  font-size: clamp(17px, 1.4vw, 20px);
+  width: 100%;
+  padding-block: clamp(18px, 2.2vw, 28px);
+  font-size: clamp(20px, 2.1vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--line);
   transition: border-color 0.3s, color 0.3s;
 }
 .direct a:hover {
-  color: var(--ice);
+  color: #b9a5ff;
   border-color: currentColor;
+}
+.direct a svg {
+  margin-left: auto;
 }
 .direct a span {
   font-size: 15px;
   font-weight: 500;
-  text-transform: lowercase;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--faint);
-  min-width: 100px;
-}
-.form {
-  display: grid;
-  gap: 28px;
-  padding: clamp(24px, 3.4vw, 48px);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: linear-gradient(160deg, rgba(17, 28, 48, 0.6), rgba(8, 11, 18, 0.6));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-.form-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px;
-}
-.field {
-  display: grid;
-  gap: 8px;
-}
-.field label {
-  font-size: 16px;
-  font-weight: 600;
-  text-transform: lowercase;
-  color: var(--muted);
-}
-.field label small {
-  font-size: inherit;
-  font-weight: 400;
-  color: var(--faint);
-}
-.field input,
-.field textarea {
-  width: 100%;
-  font-size: 20px;
-  font-weight: 500;
-  padding: 12px 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid rgba(185, 217, 255, 0.25);
-  border-radius: 0;
-  transition: border-color 0.3s;
-}
-.field textarea {
-  min-height: 132px;
-  resize: vertical;
-}
-.field input:focus,
-.field textarea:focus {
-  outline: none;
-  border-color: var(--ice);
-}
-.field input:focus-visible,
-.field textarea:focus-visible {
-  box-shadow: 0 1px 0 0 var(--ice);
-}
-.field[data-invalid="true"] input,
-.field[data-invalid="true"] textarea {
-  border-color: #ff8a9b;
-}
-.field-error {
-  font-size: 14px;
-  color: #ffb3bf;
-}
-.hp {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-.form-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.form-foot p {
-  margin: 0;
-  max-width: 36ch;
-  font-size: 14px;
-  color: var(--faint);
-}
-.form .btn[disabled] {
-  opacity: 0.6;
-  cursor: progress;
-}
-.status {
-  margin: 0;
-  padding: 16px 18px;
-  border-radius: 4px;
-  font-size: 16px;
-}
-.status[data-kind="ok"] {
-  background: rgba(57, 123, 255, 0.14);
-  border: 1px solid rgba(185, 217, 255, 0.35);
-}
-.status[data-kind="error"] {
-  background: rgba(255, 120, 140, 0.1);
-  border: 1px solid rgba(255, 160, 175, 0.4);
-}
-.status a {
-  text-decoration: underline;
-}
-@media (max-width: 960px) {
-  .contact-grid,
-  .form-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  min-width: 130px;
 }
 
 /* ---------- Footer ---------- */
@@ -1271,9 +1255,9 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
   bottom: clamp(32px, 6vh, 72px);
   font-size: clamp(64px, 12vw, 220px);
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
   line-height: 0.9;
-  text-transform: lowercase;
+  text-transform: uppercase;
   opacity: 0;
 }
 
@@ -1731,7 +1715,7 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
   gap: 16px;
 }
 .next .display {
-  font-size: clamp(72px, 15vw, 260px);
+  font-size: clamp(56px, 11vw, 210px);
 }
 
 /* ---------- Not found ---------- */
@@ -1775,18 +1759,13 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
 }
 /* Glass lettering: uppercase, almost transparent fill and a bright edge, so what
    lies behind (the crystal cubes) shows through while the words stay legible. */
-.hero .display,
+/* "Next project" title */
 .next .display {
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 0.95;
 }
-.hero .display {
-  max-width: 14ch;
-  font-size: clamp(42px, 7.4vw, 142px);
-}
-.hero .display .w > span,
 .next .display {
   color: transparent;
   background-image: linear-gradient(
@@ -1801,7 +1780,7 @@ body:has(.cs[data-theme="alpine"]) .nav .btn-ghost {
   paint-order: stroke fill;
 }
 @media (max-width: 700px) {
-  .hero .display .w > span,
+
   .next .display {
     -webkit-text-stroke-width: 1px;
   }

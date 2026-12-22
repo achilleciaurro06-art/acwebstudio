@@ -34,14 +34,15 @@ export const copy = {
     switchLang: { it: "Read in English", en: "Leggi in italiano" },
   },
   hero: {
-    label: { it: "Designer e sviluppatore web · Nord Italia", en: "Web designer and developer · Northern Italy" },
+    label: { it: "Designer e sviluppatore web", en: "Web designer and developer" },
+    tag: { it: "Nord Italia / Siti su misura", en: "Northern Italy / Bespoke websites" },
     title: {
       it: "Creo esperienze digitali che fanno crescere le aziende.",
       en: "I build digital experiences that move businesses forward.",
     },
     text: {
-      it: "Siti web premium, sviluppo creativo ed esperienze digitali immersive, che progetto e sviluppo da solo per far emergere la tua azienda.",
-      en: "Premium websites, creative development and immersive digital experiences that I design and build myself to make your business stand out.",
+      it: "Siti web premium ed esperienze digitali immersive, progettati e sviluppati da me per far emergere la tua azienda.",
+      en: "Premium websites and immersive digital experiences, designed and built by me to make your business stand out.",
     },
     primary: { it: "Esplora i lavori", en: "Explore my work" },
     secondary: { it: "Inizia un progetto", en: "Start a project" },
@@ -159,34 +160,7 @@ export const copy = {
       it: "Raccontami l'azienda e il progetto. Rispondo personalmente, di solito entro un giorno lavorativo.",
       en: "Tell me about your business and the project. I reply personally, usually within one working day.",
     },
-    name: { it: "Nome", en: "Name" },
-    company: { it: "Azienda", en: "Company" },
-    email: { it: "Email", en: "Email" },
-    message: { it: "Descrivi il progetto", en: "Describe the project" },
-    optional: { it: "facoltativo", en: "optional" },
-    send: { it: "Invia la richiesta", en: "Send request" },
-    sending: { it: "Invio in corso…", en: "Sending…" },
-    success: {
-      it: "Grazie, la richiesta è arrivata. Ti rispondo a breve all'indirizzo che hai indicato.",
-      en: "Thank you, your request has arrived. I'll reply shortly to the address you gave.",
-    },
-    error: {
-      it: "L'invio non è riuscito. Riprova oppure scrivimi direttamente a",
-      en: "Sending failed. Please try again or write to me directly at",
-    },
-    errors: {
-      name: { it: "Inserisci il tuo nome.", en: "Please enter your name." },
-      email: { it: "Inserisci un indirizzo email valido.", en: "Please enter a valid email address." },
-      message: {
-        it: "Descrivi il progetto in almeno 20 caratteri.",
-        en: "Please describe the project in at least 20 characters.",
-      },
-    },
-    privacy: {
-      it: "I dati servono solo a rispondere alla tua richiesta e non vengono condivisi.",
-      en: "Your details are used only to reply to your request and are never shared.",
-    },
-    direct: { it: "Oppure scrivi direttamente", en: "Or get in touch directly" },
+    direct: { it: "Scrivimi direttamente", en: "Write to me directly" },
   },
   footer: {
     rights: { it: "Tutti i diritti riservati.", en: "All rights reserved." },
