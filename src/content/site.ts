@@ -1,7 +1,7 @@
 import type { L } from "@/lib/i18n";
 
 export const contact = {
-  email: "achille.ciaurro06@gmail.com",
+  email: "acwebstudio.ita@gmail.com",
   instagram: "https://www.instagram.com/acweb.studio",
   instagramHandle: "@acweb.studio",
   whatsapp: "https://wa.me/393518920427",
