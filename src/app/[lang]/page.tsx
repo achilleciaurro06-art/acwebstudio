@@ -2,7 +2,6 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import VoidScene from "@/components/void/VoidScene";
 import Words from "@/components/Words";
-import Monitor from "@/components/Monitor";
 import ContactForm from "@/components/ContactForm";
 import { TransitionLink } from "@/components/motion/Transition";
 import { Arrow, ArrowUpRight } from "@/components/Icons";
@@ -78,52 +77,41 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {t(c.work.text, lang)}
             </p>
           </div>
-          <div className="work-list">
+          {/* Editorial, asymmetric composition: projects alternate sides, at different widths,
+              staggered vertically with plenty of black between them. Layout lives in CSS (.pj:nth-child). */}
+          <div className="pj-list">
             {projects.map((p) => {
               const href = `/${lang}/work/${p.slug}`;
               return (
-                <article className="project" key={p.slug}>
+                <article className="pj" key={p.slug}>
                   <TransitionLink
                     href={href}
                     title={p.title}
-                    className="project-media"
-                    data-clip
-                    data-parallax
+                    className="pj-link"
                     data-cursor={t(c.work.view, lang)}
-                    aria-label={`${p.title} — ${t(c.work.view, lang)}`}
+                    aria-label={`${p.title}, ${t(p.category, lang)}: ${t(c.work.view, lang)}`}
                   >
-                    <span className="project-tag">{t(c.work.concept, lang)}</span>
-                    {p.cover.kind === "image" && (
-                      <Image className="stage-bg" src={p.cover.src} alt="" fill sizes="40vw" aria-hidden="true" />
-                    )}
-                    <div className="frame">
-                      <Monitor
+                    <div className="pj-media" data-clip>
+                      <Image
                         src={p.site[0].src}
                         alt={t(p.site[0].caption, lang)}
-                        host={p.demo ? new URL(p.demo).host : undefined}
-                        sizes="(max-width: 900px) 90vw, 56vw"
+                        fill
+                        sizes="(max-width: 900px) 92vw, 46vw"
                       />
                     </div>
-                  </TransitionLink>
-                  <div className="project-info">
-                    <div className="project-head" data-reveal>
-                      <span className="project-index num" aria-hidden="true">
+                    <div className="pj-cap" data-reveal>
+                      <span className="pj-index num" aria-hidden="true">
                         {p.index}
                       </span>
-                      <h3 className="project-title" data-drift={Number(p.index) % 2 ? 1 : -1}>{p.title}</h3>
-                    </div>
-                    <div className="project-side" data-reveal data-delay={0.1}>
-                      <div className="project-meta">
-                        <span>{t(p.category, lang)}</span>
-                        <span className="num">{p.year}</span>
+                      <div className="pj-text">
+                        <h3 className="pj-title">{p.title}</h3>
+                        <span className="pj-cat">{t(p.category, lang)}</span>
                       </div>
-                      <p className="body">{t(p.summary, lang)}</p>
-                      <TransitionLink href={href} title={p.title} className="text-link">
-                        {t(c.work.view, lang)}
-                        <Arrow />
-                      </TransitionLink>
+                      <span className="pj-arrow" aria-hidden="true">
+                        <ArrowUpRight />
+                      </span>
                     </div>
-                  </div>
+                  </TransitionLink>
                 </article>
               );
             })}

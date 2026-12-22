@@ -36,9 +36,9 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "demo-1",
+    slug: "ponente",
     index: "01",
-    title: "demo 1",
+    title: "Ponente",
     category: { it: "Architettura · sito a scorrimento cinematografico", en: "Architecture · cinematic scroll site" },
     summary: {
       it: "Prototipo di sito per una torre residenziale di 46 piani sul mare: la torre si compone mentre scorri.",
@@ -133,9 +133,9 @@ export const projects: Project[] = [
     demo: "https://ponente-two.vercel.app",
   },
   {
-    slug: "demo-2",
+    slug: "vyro",
     index: "02",
-    title: "demo 2",
+    title: "VYRO",
     category: { it: "Prodotto · Blender + esperienza 3D", en: "Product · Blender + 3D experience" },
     summary: {
       it: "Una lattina di energy drink modellata in Blender e un sito in cui cade, gira e atterra seguendo lo scroll.",
@@ -225,9 +225,9 @@ export const projects: Project[] = [
     demo: "https://vyro-website-snowy.vercel.app",
   },
   {
-    slug: "demo-3",
+    slug: "vetta",
     index: "03",
-    title: "demo 3",
+    title: "Vetta",
     category: { it: "Prodotto · 3D in tempo reale", en: "Product · real-time 3D" },
     summary: {
       it: "Una maschera da sci in cima al Monte Rosa: un'esperienza 3D in cui la camera scopre il prodotto mentre scorri.",
@@ -320,9 +320,9 @@ export const projects: Project[] = [
     demo: "https://vetta-4634.vercel.app",
   },
   {
-    slug: "demo-4",
+    slug: "nova",
     index: "04",
-    title: "demo 4",
+    title: "NØVA",
     category: { it: "Prodotto · Blender + sito immersivo", en: "Product · Blender + immersive site" },
     summary: {
       it: "NØVA, una borraccia smart immaginaria: film di prodotto in Blender e un sito di lancio immersivo.",

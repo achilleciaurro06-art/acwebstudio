@@ -22,9 +22,9 @@ export const copy = {
     },
   },
   nav: {
-    work: { it: "Lavori", en: "Work" },
-    services: { it: "Servizi", en: "Services" },
-    process: { it: "Metodo", en: "Process" },
+    work: { it: "Progetti", en: "Work" },
+    services: { it: "Cosa realizzo", en: "Services" },
+    process: { it: "Approccio", en: "Process" },
     about: { it: "Chi sono", en: "About" },
     contact: { it: "Contatti", en: "Contact" },
     menu: { it: "Menu", en: "Menu" },
@@ -44,23 +44,23 @@ export const copy = {
       it: "Siti web premium ed esperienze digitali immersive, progettati e sviluppati da me per far emergere la tua azienda.",
       en: "Premium websites and immersive digital experiences, designed and built by me to make your business stand out.",
     },
-    primary: { it: "Esplora i lavori", en: "Explore my work" },
-    secondary: { it: "Inizia un progetto", en: "Start a project" },
+    primary: { it: "Scopri i progetti", en: "Explore my work" },
+    secondary: { it: "Parliamo del tuo progetto", en: "Start a project" },
     scroll: { it: "Scorri", en: "Scroll" },
   },
   work: {
-    label: { it: "Lavori selezionati", en: "Selected work" },
+    label: { it: "Progetti selezionati", en: "Selected work" },
     title: { it: "Quattro progetti, un solo standard.", en: "Four projects, one standard." },
     text: {
       it: "Progetti di ricerca personali, tutti online: mostrano come unisco 3D, motion e sviluppo web. Sono concept dimostrativi con marchi di fantasia, non commesse di clienti.",
       en: "Personal research projects, all live online, showing how I combine 3D, motion and web development. They are demonstration concepts with fictional brands, not client commissions.",
     },
-    concept: { it: "Concept", en: "Concept" },
-    view: { it: "Apri il case study", en: "View case study" },
+    concept: { it: "Progetto personale", en: "Concept" },
+    view: { it: "Scopri il progetto", en: "View case study" },
     year: { it: "Anno", en: "Year" },
   },
   services: {
-    label: { it: "Servizi", en: "Services" },
+    label: { it: "Cosa realizzo", en: "Services" },
     title: {
       it: "Prima di tutto, siti web che lavorano per la tua azienda.",
       en: "Websites that work for your business, first.",
@@ -81,7 +81,7 @@ export const copy = {
         },
       },
       {
-        title: { it: "3D & motion design", en: "3D & motion design" },
+        title: { it: "3D e motion design", en: "3D & motion design" },
         text: {
           it: "Esperienze visive su misura, animazioni di prodotto e contenuti digitali cinematografici.",
           en: "Custom visual experiences, product animations and cinematic digital content.",
@@ -97,7 +97,7 @@ export const copy = {
     ],
   },
   process: {
-    label: { it: "Metodo", en: "Process" },
+    label: { it: "Il mio approccio", en: "Process" },
     title: { it: "Cinque fasi, nessuna sorpresa.", en: "Five stages, no surprises." },
     steps: [
       {
@@ -112,7 +112,7 @@ export const copy = {
         },
       },
       {
-        title: { it: "Design", en: "Design" },
+        title: { it: "Progettazione", en: "Design" },
         text: {
           it: "Disegno l'identità visiva e l'esperienza utente.",
           en: "I design the visual identity and user experience.",
@@ -151,7 +151,7 @@ export const copy = {
     ],
   },
   contact: {
-    label: { it: "Contatti", en: "Contact" },
+    label: { it: "Parliamo del tuo progetto", en: "Contact" },
     title: {
       it: "La tua prossima esperienza digitale inizia qui.",
       en: "Your next digital experience starts here.",
@@ -162,7 +162,7 @@ export const copy = {
     },
     name: { it: "Nome", en: "Name" },
     company: { it: "Azienda", en: "Company" },
-    email: { it: "Email", en: "Email" },
+    email: { it: "E-mail", en: "Email" },
     message: { it: "Descrivi il progetto", en: "Describe the project" },
     optional: { it: "facoltativo", en: "optional" },
     send: { it: "Invia la richiesta", en: "Send request" },
@@ -194,7 +194,7 @@ export const copy = {
     top: { it: "Torna su", en: "Back to top" },
   },
   caseStudy: {
-    back: { it: "Tutti i lavori", en: "All work" },
+    back: { it: "Tutti i progetti", en: "All work" },
     next: { it: "Progetto successivo", en: "Next project" },
     intro: { it: "Il progetto", en: "The project" },
     concept: { it: "Concept e obiettivi", en: "Concept and objectives" },
@@ -202,7 +202,7 @@ export const copy = {
     development: { it: "Sviluppo visivo", en: "Visual development" },
     motion: { it: "3D e animazione", en: "3D and animation" },
     website: { it: "Il sito", en: "The website" },
-    demo: { it: "Apri la demo interattiva", en: "Open the interactive demo" },
+    demo: { it: "Apri il sito interattivo", en: "Open the interactive demo" },
     type: { it: "Tipo", en: "Type" },
     discipline: { it: "Discipline", en: "Disciplines" },
     year: { it: "Anno", en: "Year" },
