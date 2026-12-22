@@ -125,7 +125,7 @@ export default function Motion() {
             letterSpacing: "0.24em",
             opacity: 0,
             ease: "none",
-            scrollTrigger: { trigger: hero, start: "top top", end: "bottom 20%", scrub: true },
+            scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
           },
         );
         const bar = hero.querySelector<HTMLElement>("[data-hero-bar]");
