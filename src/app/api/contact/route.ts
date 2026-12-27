@@ -17,8 +17,29 @@ function limited(ip: string) {
 }
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+/** Single-line fields (used in the subject and headers): no line breaks or control characters. */
+const line = (v: unknown, max: number) => clean(v, max).replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
+
+/** Only accept posts sent from this site's own pages (production, www and Vercel previews). */
+function sameSite(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  try {
+    const host = new URL(origin).hostname;
+    return (
+      host === new URL(request.url).hostname ||
+      host === "madebyac.art" ||
+      host === "www.madebyac.art" ||
+      /^acwebstudio[a-z0-9-]*\.vercel\.app$/.test(host) ||
+      host === "localhost"
+    );
+  } catch {
+    return false;
+  }
+}
 
 export async function POST(request: Request) {
+  if (!sameSite(request)) return Response.json({ ok: false, error: "forbidden" }, { status: 403 });
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -29,9 +50,9 @@ export async function POST(request: Request) {
   // Honeypot: bots fill the hidden field; pretend success and drop it.
   if (clean(body.website, 200)) return Response.json({ ok: true });
 
-  const name = clean(body.name, 120);
-  const company = clean(body.company, 160);
-  const email = clean(body.email, 200);
+  const name = line(body.name, 120);
+  const company = line(body.company, 160);
+  const email = line(body.email, 200);
   const message = clean(body.message, 5000);
   const lang = body.lang === "en" ? "en" : "it";
 
